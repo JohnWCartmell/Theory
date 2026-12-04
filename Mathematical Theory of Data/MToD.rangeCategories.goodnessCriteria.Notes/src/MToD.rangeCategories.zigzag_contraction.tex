@@ -594,22 +594,22 @@ Similar but using (ii) of lemma \lref{contractionPushSublemma} and (ii) of lemma
 
 \newcommand{\contigh}[2]
 {\contract{\tighten{#1 \cnc #2}}}
-\newcommand{\compC}{\mathrel{\underset{c}{\circ}}}
-\newcommand{\compT}{\mathrel{\underset{t}{\circ}}}
+\newcommand{\circC}{\mathrel{\underset{c}{\circ}}}
+\newcommand{\circT}{\mathrel{\underset{t}{\circ}}}
 
-We will define 
-composition in the category of contracted tight zigzags 
+We will define composition 
+in the category of contracted tight zigzags 
 in terms of composition in the category of tight zigzags.
 If $F$ and $G$ are tight zigzags then we define the composition 
 as 
 \[
-F \compC G = \contract{F \compT G} = \contract{\tighten{F \cnc G}}
+F \circC G = \contract{F \circT G} = \contract{\tighten{F \cnc G}}
 \]
-where we write $\compC$ for compostion in the category of
+where we write $\circC$ for compostion in the category of
 contracted tight zigzags 
-and we write $\compT$ for compostion in the 
+and we write $\circT$ for compostion in the 
 category of tight zigzags.
-We show that $\compC$ is associative in the following lemma:
+We show that $\circC$ is associative in the following lemma:
 
 \begin{lemma}
 \llabel{associativityOfContractedComposition}
@@ -617,113 +617,304 @@ If $F$, $G$ and $H$ are tight zigzags
  and if $F \cnc G \cnc H$
 is defined then
 \[
-\contract{\contract{F \compT G} \compT H}
-= \contract{F \compT \contract{G \compT H}}
+\contract{\contract{F \circT G} \circT H}
+= \contract{F \circT \contract{G \circT H}}
 \]
 \end{lemma}
 \begin{proof}
 Firstly we have 
 \begin{align*}
-\contract{\contract{F \compT G} \compT H}
-  &= \contigh{\contract{F \compT G}}{H}\\ 
-  &= \contract{\tighten{\contract{(F \compT G) \cnc H}}}
+\contract{\contract{F \circT G} \circT H}
+  &= \contigh{\contract{F \circT G}}{H}\\ 
+  &= \contract{\tighten{\contract{(F \circT G) \cnc H}}}
   && \mbox{by lemma \lref{contractionPush}
                              \workt{(i) or (ii)} 
            }\\
-  &= \contract{\tighten{(F \compT G) \cnc H}}
+  &= \contract{\tighten{(F \circT G) \cnc H}}
   && \mbox{by corollary to lemma \lref{mainContractionLemma},} \\
-  &= \contract{(F \compT G) \compT H}
-  && \mbox{by definition of $\compT$.}\\
+  &= \contract{(F \circT G) \circT H}
+  && \mbox{by definition of $\circT$.}\\
 \end{align*}
 Secondly,  by a similar argument but now using clause  \workt{(i) or (ii)}
 of lemma \lref{contractionPush} we get
 \[
-\contract{F \compT \contract{G \compT H}} 
-= \contract{F \compT (G \compT H)}.
+\contract{F \circT \contract{G \circT H}} 
+= \contract{F \circT (G \circT H)}.
 \]
-From the associativity of $\compT$ we get the required result.
+From the associativity of $\circT$ we get the required result.
+\end{proof}
+
+\subsection{The bisupport category of contracted tight zigzags}
+We have defined supports and cosupports for tight zigzags and shown that there is a poset-enriched bisupport category of tight zigzags.
+Since supports and cosupports are singleton they are therefore contracted.
+Since supports and cosupports of tight zigzags
+commute with contraction (lemma \lref{xxx}) then
+they the supports and cosupports of tight zigzags
+equip the category of contracted tight zigzags with a bisupport structure. 
+S.1 holds because
+\begin{align*}
+\rst{F} \circC f
+    &= \contract{\rst{F} \circC F}
+    &&\mbox{by expanding the definition of $\circC$,}\\
+    &= \contract{F} 
+    &&\mbox{since S.1 holds in the category of tight zigzags,}\\
+    &= F 
+    && \mbox{by the initial assumption.}
+\end{align*}
+
+S.2 holds because
+\begin{align*}
+\rst{G} \circC \rst{F}
+        &= \contract{\rst{G} \circT \rst{F}}
+        &&\mbox{by expanding the definition of $\circC$,}\\
+        &= \contract{\rst{F} \circT \rst{G}}
+        &&\mbox{since S.2 holds in the category of tight zigzags,}\\
+        &= \rst{F} \circC \rst{G}
+        && \mbox{by definition of $\circC$.}
+\end{align*}
+
+S.3 holds because
+\begin{align*}
+\rst{\rst{F} \circC G} 
+        &= \rst{\contract{\rst{F} \circT G}}
+        &&\mbox{by expanding the definition of $\circC$,}\\
+        &= \contract{\rst{\rst{F} \circT G}}
+        &&\mbox{since contraction commutes with \rstItself,}\\
+        &= \contract{\rst{F} \circT \rst{G}}
+        &&\mbox{since S.3 holds in the category of tight zigzags,}\\
+        &=\rst{F} \circC \rst{G} 
+        && \mbox{by definition of $\circC$.}
+\end{align*}
+
+S.4 holds as follows:
+\begin{align*}
+\rst{F \circC \rst{G}} 
+        &= \rst{\contract{F \circT \rst{G}}}
+        &&\mbox{by expanding the definition of $\circC$,}\\
+        &= \contract{\rst{F \circT \rst{G}}} 
+        &&\mbox{since contraction commutes with \rstItself,}\\
+        &= \contract{\rst{ F \circT G}} 
+        &&\mbox{since S.4 holds in the category of tight zigzags,}\\
+        &= \rst{\contract{F \circT G}}
+        &&\mbox{since contraction commutes with \rstItself,}\\
+        &= \rst{F\circC G} 
+        && \mbox{by definition of $\circC$.}
+\end{align*} 
+
+The partial ordering of tight zigzags restricts to a partial ordering of contracted tight zigzags.
+
+The important observation is that if F and F' are tight zigzags
+and if $F \leq F'$ then $\contract{F} \leq \contract{F'}$
+this follows from the fact that conditions P.1 and P.2
+hold in the poset enriched bisupport category of tight zigzags.
+
+P.1 holds because 
+if $F$, $F'$ and $G$ are contracted tight zigzags 
+such that $F \leq F'$ and $F \circC G$ is defined then
+\begin{align*}
+F \circC G 
+        &= \contract{F \circT G} 
+        &&\mbox{by expanding the definition of $\circC$,}\\
+        &\leq \contract{F' \circT G}
+        &&\mbox{\parbox[t]{7cm}{
+                  from the assumption that $F \leq F'$,
+                  from the fact that P.1 holds in the
+                   category of tight zigzags and
+                   since contraction preserves 
+                   the ordering,}} \\
+        &= F \circC G  
+        && \mbox{by definition of $\circC$.}
+\end{align*}
+
+PS.1 and PS.2 hold because the support of a contracted tight zigzag is the support of the underlying tight zigzag.
+
+Similarly PC.1 and PC.2 hold.
+
+This establishes a poset enriched bisupport category of 
+contracated tight zigzags.
+
+\subsection{The converse of a  tight zigzag}
+
+\begin{definition}
+For any morphism $Z=\zigzagTuple{z}{n}: a \morph b$
+in the category of  tight zigzags 
+we  define the converse zigzag $\converseT{Z}: b \morph a$ 
+as the zigzag $\zigzagReverseTuple{z}{n}$.  
+\end{definition}\commentary{draw this maybe?}
+
+\begin{lemma}
+\llabel{KfourSublemma}
+If $\sequentialdiag{a}{b}{c}{F}{G}$ in $Z_C$
+then 
+\begin{enumerate}[(i)]
+\item
+\[
+\converseT{\bigl( \rng{F} \circT G \bigr)} = \converseT{G} \circT \rng{F}
+\]
+\item
+\[
+\converseT{\bigl( F \circT \rst{G} \bigr)} = \rst{G} \circT \converseT{F}
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\tbd
+\end{proof}
+
+\begin{lemma}
+\llabel{converseTrespectsConcatenation}
+If $\sequentialdiag{a}{b}{c}{F}{G}$ in $Z_C$
+then
+\[
+\converseT{(F \cnc G)}
+   = \contract{\converseT{G} \cnc \converseT{F}}
+\] 
+\end{lemma}
+\begin{proof}
+\tbd
 \end{proof}
 
 
 
-\begin{worktt}
-\workt{The K.4 part needs moving after contraction}
+\begin{lemma}
+\llabel{contractionCommutesWithConverse}
+If $Z$ is a tight zigzag then 
+\[
+\converseT{\contract{Z}}=\contract{\converseT{Z}}
+\]
+\end{lemma}
+\begin{proof}
+\tbd
+\end{proof}
+
+\subsection{The converse of a contracted tight zigzag}
+
+\begin{definition}
+For any morphism $Z: a \morph b$
+in the category of contracted tight zigzags 
+we  define the converse zigzag $\converseC{Z}: b \morph a$ 
+as the zigzag $\contract{\converseT{Z}}$.  
+\end{definition}
+
+Next we show that this converse operation is compatible 
+with the bisupoort structure in that conditions
+K.1 through to K.4  hold.
+
 \begin{lemma}
 \llabel{compatibleConverseLemma}
-Defining  the converse of a tight zigzag $\zigzagTuple{f}{n}$ 
-to be the zigzag $\tuple{\rng{f_n},f_n,f'_{n-1},...f'_1,f_1,\rst{f_1}}$.
-If \catcw is a poset-enriched bisupport category 
-
-\highlight{work in progress}
-
-equips the category of contracted tight zigzags 
-over a poset-enriched bisupport category with a compatible converse.
+With supports and converse as defined above the category
+of contracted tight zigzags is a  poset-enriched bisupport category with a compatible converse.
 \end{lemma}
 \begin{proof}
 We have to prove K.1, K.2 and K.3 and \highlight{K.4}.
 
-K.1 is trivial because when converse is taken and then taken again then the result can be \highlight{contracted} to the given zigzag. \commentary{draw this}
+K.1  
 
+Suppose  $Z$ is the zigzag $\zigzagTuple{z}{n}$ then we have
 
-% AND PERHAPS should be the corollkary that is refertenced here
-\begin{aside}
-PERHAPS it should be the corollary to howToTightenAConcatenationOfTights
-to that is referenced here.
-\end{aside}
-\begin{aside}
-This below doesn't quite add up --- feel we may need contraction somewhere. Unless this has dissapeared in side of an argument regarding converse of a converse.
-\end{aside}
-K.2 \highlight{K.4 ??} follows because
-\begin{align*} 
-\converse{(F \circ G)}  
-&= \converse{\biggl(\FcircGasSnugCnc \biggr)}
-&&\mbox{by corollary \lref{howToComposeZigzagsAsSnugCnc},} \\
-&= \converse{\biggl(\FcircGssSnugCncRight \biggr)} \cnc \converse{\biggl(\FcircGssSnugCncLeft\biggr)} 
-&&\mbox{because $\converse{(Z_1 \cnc Z_2)}=\converse{Z_2} \cnc \converse{Z_1}$,\highlight{really? I don't think so}} \\
-&=
-\tighten{\converse{\bigl( 
-                      \rng{F} \cnc G
-                    \bigr)}  
-        } 
-              \cnc 
-\tighten{\converse{\bigl(
-                       F \cnc \rst{G}
-                     \bigr)}
-        }
-&&\mbox{\parbox[t]{6cm}{  since $\tighten{\converse{Z}}=\converse{\tighten{Z}}$,
-                        }}\\
-&=
-\tighten{\converse{G} \cnc \rng{F} 
-        } 
-              \cnc 
-\tighten{\rst{G} \cnc \converse{F}
-        }
-&&\mbox{\parbox[t]{6cm}{  using $\converse{(Z_1 \cnc Z_2)}=\converse{Z_2} \cnc \converse{Z_1}$ and since a singleton is unchanged when a converse is taken,
-                        }} \\
-&=
-\tighten{\converse{G} \cnc \rst{\converse{F}} 
-        } 
-              \cnc 
-\tighten{\rng{\converse{G}} \cnc \converse{F}
-        }
-&&\mbox{\parbox[t]{6cm}{ since $\rst{\converse{Z}}=\rng{Z}$ and, dually,
-                                $\rng{\converse{Z}} = \rst{Z}$ ,
-                        }} \\
-&= \converse{G} \circ \converse{F}
-&&\mbox{by corollary \lref{howToComposeZigzagsAsSnugCnc}.}
+\begin{align*}
+\converseC{\converseC{Z}}
+    &= \contract{\converseT{
+                         \contract{\converseT{Z}}
+                         }
+                }                             
+        &&\mbox{by expanding the definition of $\converseC{}$,} \\
+    &= \contract{\contract{
+                         \converseT{\converseT{Z}}
+                         }
+            }    
+        && \mbox{since by 
+                lemma \lref{contractionCommutesWithConverse} 
+                contraction commutes with $\converseT{}$
+                } \\                          \\
+    &= \contract{\tuple{
+                    \rng{\rst{z_1}},
+                    \rst{z_1},
+                    z_1...
+                    z_n,
+                    \rng{z_n},
+                    \rst{\rng{z_n}}
+                    }
+          }  && \mbox{because contraction is idempotent,}\\
+    &= \contract{\tuple{
+          \rng{\rst{z_1}} \circ \rst{z_1} \circ z_1,
+          z'_1,... z'_{n-1},
+          z_n \circ \rng{z_n} \circ \rst{\rng{z_n}}
+          }} 
+        && \mbox{eliminating the second and penultimate idempotents,}\\
+    &= \contract{\zigzagTuple{z}{n}} && \mbox{simplifying,}\\
+    &= \zigzagTuple{z}{n} &&\mbox{because $Z$ is already contracted.}
 \end{align*}
 
-K.3 follows simply because
-\begin{align*}
-\rst{\converse{F}}&= \rng{f_n} 
-                  && \mbox{from definitions of converse and
-                           of \rstItself for a tight zigzag,} \\
-                  &= \rng{F}
-                  && \mbox{from definition of \rngItself 
-                              for a tight zigzag.}
-\end{align*} 
+K.2 follows because the tuple 
+$\tuple{\rng{\rst{f}},\rst{f},\rst{\rst{f}}}$ contracts
+and simplifies to $\tuple{\rst{f}}$. K.3 follows likewise.
+
+\newcommand{\snugCncFGright}{(\rng{F} \circT G)}
+\newcommand{\snugCncFGleft}{(F \circT \rst{G})}
+\newcommand{\snugCncFG}{\snugCncFGleft \cnc \snugCncFGright}
+
+K.4 follows because
+\begin{align*} 
+\converseC{(F \circC G)}  
+    &= \converseC{\contract{(F \circT G)}} \\
+    &= \converseC{\Bigl( 
+                \contract{ \snugCncFG  } 
+                  \Bigr)
+                 }
+        &&\mbox{by corollary \lref{howToComposeZigzagsAsSnugCnc},
+                                   } \\    
+    &= \contract{
+           \converseT{\Bigl(
+                 \contract{\snugCncFG}
+                     \Bigr)}
+                }
+        &&\mbox{by expanding the definition of $\converseC{}$,} \\    &= \contract{
+           \converseT{\bigl(\snugCncFG \bigr)}
+                }
+        &&\mbox{because converse commutes with $\converseT{}$
+                      and is idempotent,} \\
+    &=  \contract{
+          \contract{
+\converseT{\snugCncFGright } 
+\cnc 
+\converseT{\snugCncFGleft}
+                   } 
+                 }
+    &&\mbox{by lemma \lref{converseTrespectsConcatenation},}\\
+    &=  \contract{
+\converseT{\snugCncFGright} 
+\cnc 
+\converseT{\snugCncFGleft}
+                 }
+        &&\mbox{because contract is idempotent,} \\
+    &= \contract{
+          \bigl(\converseT{G} \circT \rng{F}\bigr)
+          \cnc
+          \bigl(\rst{G} \circT \converseT{F}\bigr)
+       }
+    &&\mbox{by lemma \lref{KfourSublemma},}\\
+        &= \contract{
+          \bigl(\converseT{G} \circT \rst{\converseT{F}}\bigr)
+          \cnc
+          \bigl(\rng{\converseT{G}} \circT \converseT{F}\bigr)
+       }
+    &&\mbox{since $\rst{\converse{Z}}=\rng{Z}$ and, dually,
+                            $\rng{\converse{Z}} = \rst{Z}$ ,}\\
+    &= \contract{\converseT{G} \circT \converseT{F}}
+&&\mbox{by corollary \lref{howToComposeZigzagsAsSnugCnc},}\\
+    &=  \contract{\converseC{G} \circT \converseC{F}}
+&&\mbox{\parbox[t]{8cm}{
+                  using lemma \lref{contractionPush} 
+                  and the definition of $\converseC{}$,
+                       }
+        }\\
+    &= \converseC{G} \circC \converseC{F}
+&&\mbox{by definition of $\circC$.}
+\end{align*}
+ 
 \end{proof}
-\end{worktt}
+
 
 \newcommand{\BiSup}{BiSup}
 \newcommand{\BiSupConv}{\converse{\BiSup}}

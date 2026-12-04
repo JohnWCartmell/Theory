@@ -31,6 +31,8 @@
 
 \newcommand{\converse}[1]{{#1}^\circ}
 \newcommand{\converseItself}{$^\circ$}
+\newcommand{\converseC}[1]{{#1}^{\circ_c}}
+\newcommand{\converseT}[1]{{#1}^{\circ_t}}
 
 \newcommand{\cncdot}{\mathbin{\righttherefore}}
 \newcommand{\dotcnc}{\mathbin{\lefttherefore}}
@@ -102,7 +104,16 @@
 \newcommand{\FcircGssSnugCncRight}{\snugCncRight{F}{G}}
 \newcommand{\FcircGasSnugCnc}{\snugCnc{F}{G}}
 %This above is badly named --- perhaps \snugFcircG 
-% END RECOVERY
+
+
+%circT variants of the above
+\newcommand{\snugCncLeftT}[2]{\tighten{#1 \circT \rst{#2}}}
+\newcommand{\snugCncRightT}[2]{\tighten{\rng{#1} \circT #2}}
+\newcommand{\snugCncT}[2]
+       {\snugCncLeftT{#1}{#2} \cnc \snugCncRightT{#1}{#2}}
+\newcommand{\FcircGssSnugCncLeftT}{\snugCncLeftT{F}{G}}
+\newcommand{\FcircGssSnugCncRightT}{\snugCncRightT{F}{G}}
+\newcommand{\FcircGasSnugCncT}{\snugCncT{F}{G}}
 
 %Experimental
 \newcommand{\weakrange}[1]{\widehat{#1}^{\mathrm w}}
@@ -125,6 +136,12 @@
 {
 \tuple{#1_1,#1'_1,...#1_{#2-1},#1'_{#2-1},#1_{#2}}    
 }
+
+\newcommand{\zigzagReverseTuple}[2]
+{
+ \tuple{\rng{#1_#2},#1_#2,#1'_{#2-1},...#1'_1,#1_1,\rst{#1_1}}   
+}
+
 
 %zigzagTupleLedIn{f}{g}{m}    GIVES <f \circ g_1,...g_m>
 \newcommand{\zigzagTupleLedIn}[3]
