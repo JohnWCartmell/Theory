@@ -915,7 +915,7 @@ K.4 follows because
  
 \end{proof}
 
-
+\subsection{Free Construction}
 \newcommand{\BiSup}{BiSup}
 \newcommand{\BiSupConv}{\converse{\BiSup}}
 
@@ -934,6 +934,56 @@ then the image under $F$ of tight zigzags are tight.
 We need show that $CZ(F)(\converse{Z})=\converse{CZ(F)(Z)}$. 
 This holds because $CZ(F)$ is defined pointwise and because contraction
 commutes with converse.
+
+\begin{lemma}\commentary{this must be part of proving freeness}
+\llabel{originallyLemmaThatHelpsToExplainContraction}
+If \catbw is a bisupport category with compatible converse
+then for all morphisms $f$ and $g$ in \catbw 
+such that the following diagram commutes
+\[
+\downTriangleShape{x}[0.8cm]{x}{y}
+\begin{arrows}
+\drawMorphism{down}{left}{a}{\rst{f}}
+\drawMorphism{down}{right}{b}{g}
+\end{arrows}
+\]
+then 
+\[
+\converse{\rst{f}} \circ g = \rst{f} \circ g. 
+\]
+\end{lemma}
+\begin{proof}
+Follows from axiom K.2.
+\end{proof}
+
+
+\workt{Beef that below up to look more like length two zigzag.?}
+\begin{lemma}
+If \catbw is a bisupport category with compatible converse
+then for all morphisms
+
+\[
+\begin{array}{c c c c}
+\Ob{x}{1} &    & \Ob{x}{2} & \\[0.8cm]
+    & \Rnode{BL}{x_2}&    & \Ob{x}{3} 
+\end{array}
+\begin{arrows}
+\drawMorphism{BL}{x1}{a}{f_1}
+\drawMorphism{BL}{x2}{a}{\rst{g}}
+\drawMorphism{x3}{x2}{b}{f_2}
+\end{arrows}
+\]
+then 
+\[
+\converse{f_1} \circ \rst{g} \circ \converse{f_2} 
+= \converse{(f_2 \circ \rst{g} \circ f_1)} 
+\]
+\end{lemma}
+\begin{proof}
+Follows from axioms K.2 and K.4.
+\end{proof}
+
+
 
 \newcommand{\funU}{\cat{U}}
 \newcommand{\funUw}{\cat{U}\ }
@@ -1024,5 +1074,4 @@ because every morphism in $\funCZ(\catb)$ is a composition
 of singleton zigzags and their converses i.e. of morphisms that are either
 in the image of $\eta_\catc$ or are converses of such. Since the mapping of these singletons must agree with the mapping of $\gamma$ then the mapping of
 $\psi(\gamma)$, as we have defined it, is unique as composition and \converseItself are preserved.  
-
 \end{proof}
