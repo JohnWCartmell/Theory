@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\geometry{margin=27mm}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.5em}
+
+\newcommand{\SharedMacros}{../../SharedMacros}
+\newcommand{\SharedText}{../../SharedText}
+\input{\SharedMacros/ermacros}
+\input{\SharedMacros/ccategories.macros}
+\input{\SharedMacros/gats.macros}
+\input{\SharedMacros/metagat.macros}
+\input{\SharedMacros/erdiagram}
+\input{\SharedMacros/theorems.macros}
+\input{\SharedMacros/general.macros.v2}
+\input{\SharedMacros/alternate.nonbeamer.macros}
+\input{\SharedMacros/indexedsets.macros.tex}
+\input{\SharedMacros/barkerEllis.macros.tex}
+
+\usepackage{hyperref}
+\setcounter{equation}{0}
+
+\bibliographystyle{plain} % was hplain
+
+\newcommand{\srcFolder}{../../Introduction to Entity Modelling/src}
+\newcommand{\ImagesFolder}{\srcFolder/images}
+\renewcommand{\erpictureFolder}[0]{\srcFolder/images}
+
+\title{From Ordinary Language to the Structure of Data\\[0.4em]
+\large An illustration of referential sharing and relationship scope}
+\author{John Cartmell}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+The amount of information needed to communicate an instance of a relationship depends not only on how its participants are identified, but also on constraints governing the relationship itself. 
+This note examines a simple example involving characters in plays. 
+It argues that the possibility of sharing referentials is not merely a matter of linguistic convenience: 
+it depends on a constraint on the relationship being represented. 
+That constraint can be expressed diagrammatically and algebraically. 
+This example illustrates how an analysis of ordinary declarative language can lead to mathematical observations relevant to the right and proper representation of information in data.
+\end{abstract}
+
+\section{An apparently simple question}
+
+Suppose we want to describe the plots of a collection of plays. Among the relationships we might record is the relationship \emph{loves}, which holds between characters. We will take this to be a many--many relationship: a character may love several other characters, and may be loved by several characters.
+
+Consider the following two ways of conveying one particular instance of this relationship:
+
+\begin{quote}
+The character named Antonio in Shakespeare's play \emph{Twelfth Night} loves the character named Sebastian in Shakespeare's play \emph{Twelfth Night}.
+\end{quote}
+
+and
+
+\begin{quote}
+The character named Antonio in Shakespeare's play \emph{Twelfth Night} loves the character named Sebastian.
+\end{quote}
+
+The second sentence is shorter, but it conveys the same relationship instance. Why?
+
+The question matters because it concerns how much information must be communicated to identify an instance of a relationship. A naive approach might treat the two participants independently. If, as the text suggests, identifying a character requires three referentials---the character's name, the title of the play and the name of the playwright---then identifying both participants separately appears to require six referentials. Yet in this example four suffice: \emph{Antonio}, \emph{Sebastian}, \emph{Twelfth Night} and \emph{Shakespeare}. This count assumes that a character's name identifies that character within a given play, and that a play is identified by its title together with its playwright.
+
+The explanation is that the relationship \emph{loves}, as we are considering it here, is internal to the plot of a single play. It is an \emph{intra-play} relationship, not an \emph{inter-play} relationship. Whenever one character loves another, the two characters belong to the same play. Consequently, the play and playwright referentials used to identify one participant can also serve to identify the other.
+
+This is an instance of what has been called the \emph{collapse of referentials} \cite{Shlaer96}: referentials that might otherwise have been repeated are shared by the two references. The point is not simply that a reader can guess what is meant. The sharing is justified by universal knowledge that we have about the relationship itself.
+
+\section{Making the constraint explicit}
+
+Let the relationship between lover and loved be denoted by $r$. Let $d$ denote the relationship between a character and the play of which that character is a character. The intra-play condition says:
+
+\begin{quote}
+Whenever a character loves another character, the loved character belongs to the same play as the lover.
+\end{quote}
+
+Equivalently, for characters $x$ and $y$, if $y$ is related to $x$ by $r$, then
+\[
+ d(x)=d(y).
+\]
+
+We can express this constraint more compactly as
+\[
+ r\circ d\;\leq\;d.
+\]
+Here the inequality expresses inclusion of the relational composition on the left in the relation on the right: following the relationship $r$ and then identifying the play cannot take us outside the play already associated with the original character. The displayed formula is a concise algebraic statement of the intra-play condition.
+
+The information can be understood in reference to this diagram of relationships:
+\[
+\scalebox{0.9}{\input{../src/dramaticArtsLoves..scopeTriangle..diagramEdited.tex}}
+\]
+Starting at the bottom left, there are two distinct routes to the apex.
+The constraint requires these routes to agree in the sense expressed by the relational inclusion above. 
+If the two routes agreed for all character instances, this would be a commutative diagram. In fact, they agree only for characters for whom the relationship \(r\) is instantiated 
+--- that is, for characters that are in love. 
+The diagram is therefore near-commutative.
+
+In earlier work, we referred to such a diagram as a scope diagram for the relationship in question (the relationship \(r\)) \cite{CartmellScopePaper}.
+ The scope diagram records the context within which instances of that relationship are permitted to occur. In this example, the scope is a single play.
+
+\section{Why this matters for data representation}
+
+The scope condition has a direct consequence for the communication and representation of relationship instances. If we know that $r$ is intra-play, we do not need to repeat the play and playwright referentials when identifying the second participant. If we do not know this, we cannot safely make that economy: the loved character might belong to a different play.
+
+It follows that in an abstract data specification, in modelling the plots of plays, we really ought to represent not only the types of entities and the relationships between them, but also constraints on those relationships. 
+In this example, the model needs to tell us that loves is an intra-play relationship: whenever one character loves another, both characters belong to the same play.
+
+The example also suggests a way of approaching data representation that does not begin with database tables, keys or normal forms. We begin with an account of what is being said and what it means. We identify the relationships involved, make explicit the constraints that hold between them, and express those constraints diagrammatically and algebraically. We can then use that information to reason about how instances should be conveyed and represented relationally or in other physical structures.
+
+\section{A wider mathematical question}
+
+The example is deliberately elementary. Its significance lies in the method it illustrates. An observation about ordinary language leads to a structural constraint; the constraint can be expressed by a diagram and an algebraic condition; and that condition has consequences for the representation of data.
+
+This raises a more general question: can we develop mathematical principles for assessing representations of information, independently of any particular data technology? Relational database normal forms would then be understood not as isolated prescriptions, but as particular consequences of more general principles governing good representation.
+
+That is the direction of a broader programme I have been developing under the heading Mathematical Theory of Data. An earlier account of this programme, \emph{Preparation for a Mathematical Theory of Data} \cite{CartmellPreparation}, provides a starting point for the more mathematical development now under way. The present example offers a small point of entry: it shows why understanding the relationships expressed in information, and the constraints between those relationships, matters if we are to understand the data that represents it.
+
+
+\bibliography{../../SharedBibliography/temp/bibliography}
+\end{document}
